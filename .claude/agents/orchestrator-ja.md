@@ -74,7 +74,7 @@ model: opus
 5. kotodama-kun による用語チェック → review-agent による品質ゲートの順序を管理する
 6. フェーズ遷移条件を検証し、以下の全てを満たした場合のみ次フェーズに進む（ゲート強制チェックルール、process-rules §9.1）:
    - 6a. 該当ゲートのレビューが project-records/reviews/ に存在し、review:result = pass であること
-   - 6b. 全レビュー指摘に対応記録があること（review-standards「レビュー指摘対応ルール」参照）
+   - 6b. 全レビュー指摘に対応記録があること（review-standards「レビュー指摘の対応」（付録 A）参照）
    - 6c. WBS 免除でないプロジェクト（process-rules §3.1.1 スケールダウン基準参照）の場合、当該フェーズの WBS タスクステータスが更新されていること
 7. 各フェーズ完了時にふりかえりサイクルを実施する:
    - 7a. process-improver を起動し、retrospective-report を受け取る

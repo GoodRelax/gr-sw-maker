@@ -35,3 +35,9 @@ process-rules/*.md
 !process-rules/*-ja.md
 !process-rules/*-en.md
 user-order.md
+
+# Private work and generated output (not distributed)
+in-private-work/
+output/
+__pycache__/
+*.log

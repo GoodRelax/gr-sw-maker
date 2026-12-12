@@ -74,7 +74,7 @@ None
 5. Manage the sequence: terminology check by kotodama-kun followed by quality gate by review-agent
 6. Verify phase transition conditions and proceed to the next phase only when ALL of the following are met (Gate Enforcement Rule, process-rules §9.1):
    - 6a. The required review exists in project-records/reviews/ with review:result = pass
-   - 6b. All review findings have a recorded disposition (see review-standards "Review Finding Disposition Rules")
+   - 6b. All review findings have a recorded disposition (see review-standards "Handling Review Findings" (Appendix A))
    - 6c. If the project is not exempt from WBS (see process-rules §3.1.1 Scale-Down Criteria), WBS task statuses for the current phase are updated
 7. Conduct a retrospective cycle at the completion of each phase:
    - 7a. Launch process-improver and receive the retrospective-report
