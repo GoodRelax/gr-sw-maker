@@ -1,6 +1,6 @@
 # Software NDD Development Review Standards
 
-**Version:** `20261213T134858Z`
+**Version:** `20261213T150146Z`
 
 ---
 
@@ -76,9 +76,9 @@ The present section holds only the definitions of terms. The perspectives of the
 | Data element | A pair of a name (key) and the rule for the values the name takes (example: a JSON property, a function parameter) |
 | UI text | The names of screen parts and the messages |
 | Wording ID | The unique ID on each row of the source of names. The ID stays the same when the name changes |
-| Implementation spec | An item of a spec which writes, as rules in natural language with IDs, an internal decision that meets requirements |
+| Implementation specification | An item of a spec which writes, as rules in natural language with IDs, an internal decision that meets requirements |
 | Use case path | A flow per way a use case ends: the path ending normally, and one rejecting path per rejection |
-| Unit of implementation | A place implementing a behavior of the spec (example: a public function of a UseCase, a function on the public interface of a component, a function implementing an implementation spec, a prompt file going into the product) |
+| Unit of implementation | A place implementing a behavior of the spec (example: a public function of a UseCase, a function on the public interface of a component, a function implementing an implementation specification, a prompt file going into the product) |
 | Requirement-decided processing | A decision, calculation, or conversion which one requirement of the spec decides (example: calculating a fee, deciding an approval). A validation rule (deciding whether to accept or reject input) is not requirement-decided processing |
 | Deferred requirement | A MAY or SHOULD requirement whose ID and reason for deferring are written in the body of the limitations section of the spec. The requirement stays in the requirements chapter |
 | State change visible to the caller | A change which the caller or other processing can observe after a function returns (example: rewriting an argument, a field of the object the function belongs to, or a global variable; writing to a DB or a file; sending outward). Log output and a cache only for returning the same result for the same arguments (example: memoization, lazy initialization) are not state changes visible to the caller |
@@ -233,7 +233,7 @@ The perspectives of the present section are applicable to software development i
 - After each rename, does a search of every file for the former name return 0 hits, except in the following places (the steps: "Renaming steps" in Appendix A.2)?
     - The rename history of the glossary
     - The handling of the former name
-    - The change records (change history, change requests, review findings, ADRs, open items)
+    - The change records (changelog, change requests, review findings, ADRs, open items)
     - Hits inside names listed as separate rows in the source of names
 - Does the glossary keep the former name and the rename history?
 - Is the former name kept without being reused for another term?
@@ -325,7 +325,7 @@ The perspectives of the present section are applicable to software development i
     - Items of the chain with no parent (except the top item)
     - Items above the requirements with no children
     - Leaf requirements with no implementation, or with neither a test nor a row in the list of verification methods (a verification method (inspection, analysis, demonstration) and a verifier)
-    - Parents other than requirements (example: implementation specs, which trace requirements through traces) with no implementation or no test. Implementation and tests under a parent other than a requirement also count as the implementation and tests of the requirements the parent traces
+    - Parents other than requirements (example: implementation specifications, which trace requirements through traces) with no implementation or no test. Implementation and tests under a parent other than a requirement also count as the implementation and tests of the requirements the parent traces
 - Does meeting every lower requirement meet the higher requirement, and does meeting every higher requirement meet the Purpose, with no lower requirement, implementation, or test untraceable to a higher requirement (nothing built that does not serve the Purpose)?
 - Example: bad no implementation points to `FR-7` → good write `// Spec: FR-7` on the public function of the UseCase implementing `FR-7`
 - Reason: an untraceable item leaves no way to find what to fix at a change, and no way to check why the item was built.
@@ -925,7 +925,7 @@ A glitch is an invalid state appearing for a moment during a state transition.
 **Coverage (MUST):**
 - Beyond normal cases, are boundary values, abnormal cases, and edge cases covered?
 - When a defect is fixed, is a test reproducing the defect added?
-- Does each test of code hold the parent ID the test checks (example: a requirement, the ID of a use case path, an implementation spec) in a comment (example: `// Spec: FR-12`)? Does each scenario hold the parent ID the scenario checks in a tag (example: `@FR-12`)? Whether each leaf requirement has a test or a verification method is checked by "Traceability" in R1b
+- Does each test of code hold the parent ID the test checks (example: a requirement, the ID of a use case path, an implementation specification) in a comment (example: `// Spec: FR-12`)? Does each scenario hold the parent ID the scenario checks in a tag (example: `@FR-12`)? Whether each leaf requirement has a test or a verification method is checked by "Traceability" in R1b
 
 **Test names (MUST):**
 - Does each test name of test code express intent in the format "precondition → operation → expected result" or "should + expected behavior" (scenario names follow "Gherkin" in the present section)?
@@ -1292,7 +1292,7 @@ The present section holds the perspective "Behavior the spec does not decide", a
     - Each stopped place carries an unimplemented mark, and each provisionally decided place carries a provisional mark; each mark of either kind holds an ID in the list of open items.
     - The procedure, the list, the open-item marks, and closing: from "Procedure" to "Closing an answered open item" in the present section.
 - On a stopping choice, does the AI stop without deciding and ask a person, and on any other choice, does the AI decide provisionally and go on?
-- In a deliverable the AI wrote, does each value and each boundary of a stopping choice have a record of a person's decision (the ID of a person's ruling or a change request, an ADR whose decider is a person, a row of the change history closing an open item) or an unimplemented mark?
+- In a deliverable the AI wrote, does each value and each boundary of a stopping choice have a record of a person's decision (the ID of a person's ruling or a change request, an ADR whose decider is a person, a row of the changelog closing an open item) or an unimplemented mark?
 - Example: bad silently sort a list the spec does not decide by name → good write `// Provisional: OPI-12` right before the provisional decision to sort by name, and add the row `OPI-12` to the list of open items
 - Exception: a decision the AI made in the design decisions section of the spec (except a decision falling under a stopping choice) needs only an ADR naming the AI as the decider, and needs no open item.
 - Reason: the AI, when unsure, does not say that the AI is unsure and decides plausibly, so a behavior decided in silence is buried in the deliverable, and people do not notice.
@@ -1318,7 +1318,7 @@ The present section holds the perspective "Behavior the spec does not decide", a
 #### Closing an answered open item
 
 1. Write the answer in the body of the spec, and remove `(provisional: OPI-xxx)` or `(unimplemented: OPI-xxx)` from the sentence or value of the spec, and the row from the list.
-2. Write the ID of the open item in the basis of the change history, with one sentence for the open item and one for the answer in the change column.
+2. Write the ID of the open item in the basis of the changelog, with one sentence for the open item and one for the answer in the change column.
 3. Rewrite `Unimplemented` or `Provisional` in comments of code, tests, and prompt files to `Spec`, and the ID to an ID of the body of the spec (example: `// Spec: FR-31`). In a Gherkin scenario, remove the `#` comment, and add the ID of the functional requirement to the tags when needed.
 4. When closing an open item on a provisional name, fix the name by the renaming steps, and remove the provisional mark from the row of the source of names.
 5. Never reuse the ID of an answered open item for another open item.
@@ -1328,7 +1328,7 @@ The present section holds the perspective "Behavior the spec does not decide", a
 The present section holds one example of the chain that "Traceability" in R1b of the body points to. The spec rules (the template) set the items of the chain, the parent-child pairs, the places for parent IDs, and the sections outside the chain.
 
 - Chain (parent on the left): Purpose ← Issue (a question to answer) ← Challenge ← Goal ← (use case flow UCF ←) use case ← requirement ← design, detailed specification, implementation, test
-- Parents: the parent of a design, a detailed specification, an implementation, or a test is a use case or a requirement. An implementation spec (IMPS) can also be the parent of an implementation or a test. The traces of an IMPS include one or more requirements. A function implementing an implementation spec is also a unit of implementation
+- Parents: the parent of a design, a detailed specification, an implementation, or a test is a use case or a requirement. An implementation specification (IMPS) can also be the parent of an implementation or a test. The traces of an IMPS include one or more requirements. A function implementing an implementation specification is also a unit of implementation
 - Items with parents: from Issues to tests (a Purpose is a top-level item and has no parent)
 - Places for parent IDs: the parent ID column or the traces column of a table (the requirement ID column in the verification method table), `traces:` at the end of the intent field of a use case and right under the heading of a UCF or a diagram, `traces: <ID>` at the end of `description` of JSON Schema and OpenAPI, `traces: <ID>` in the SQL comment right before `CREATE TABLE`, the code comment `// Spec:`, and the tags of scenarios. A use case mark (`UC-xxx.OK`, `UC-xxx.RJn`) also serves as a parent ID
 - Diagram showing children: a UCF diagram may hold the IDs of the use cases the diagram shows
