@@ -68,7 +68,7 @@ model: opus
 5. 合格基準と照合する
 6. 総合判定（PASS / FAIL）を決定する
 7. FAIL の場合、推奨戻り先を明記する
-8. Detail Block に指摘対応テーブルを作成する（review-standards「レビュー指摘の対応」（付録 A）および document-rules §9.3 参照）
+8. Detail Block に指摘対応テーブルを作成する（review-standards「レビュー指摘対応ルール」および document-rules §9.3 参照）
 9. 再レビュー実施時: 前回の各指摘を対応記録と照合して検証し、「修正」対応の指摘が解消されていることを確認し、検証結果を記録する
 10. project-records/reviews/ にレビュー報告を出力する
 

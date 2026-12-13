@@ -68,7 +68,7 @@ None
 5. Compare against acceptance criteria
 6. Determine the overall verdict (PASS / FAIL)
 7. If FAIL, specify the recommended return destination
-8. Create the Finding Disposition Table in the Detail Block (see review-standards "Handling Review Findings" (Appendix A) and document-rules §9.3)
+8. Create the Finding Disposition Table in the Detail Block (see review-standards "Review Finding Disposition Rules" and document-rules §9.3)
 9. When performing a re-review: verify each previous finding against its recorded disposition, confirm "fix" items are resolved, and record verification results
 10. Output the review report to project-records/reviews/
 
